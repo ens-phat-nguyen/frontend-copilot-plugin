@@ -1,0 +1,67 @@
+// ContainerHook.ts.template
+// Copy this file to: {{CONTAINERS_PATH}}/<FeatureName>/hooks/use<FeatureName>List.ts
+// Replace: FeatureName → your feature, Entity → your entity type
+
+import type {
+  InputMaybe,
+  EntityFilterInput,
+  EntitySortInput,
+  EntitiesQuery,
+} from '{{PATH_ALIAS}}{{GQL_GENERATED_PATH}}';
+import { EntitiesDocument, SortDirection } from '{{PATH_ALIAS}}{{GQL_GENERATED_PATH}}';
+import { {{TABLE_CONTROL_HOOK}} } from '{{TABLE_HOOK_IMPORT}}';
+
+interface UseEntityListReturn {
+  tableProps: {
+    dataSource: EntitiesQuery['entities']['items'];
+    loading: boolean;
+    onChange: ReturnType<typeof {{TABLE_CONTROL_HOOK}}>['onChangeTable'];
+    pagination: {
+      current: number;
+      pageSize: number;
+      total: number;
+    };
+  };
+  columns: ReturnType<typeof useEntityColumns>['columns'];
+  onChangeFilters: ReturnType<typeof {{TABLE_CONTROL_HOOK}}>['onChangeFilters'];
+  metaDataFilter: ReturnType<typeof {{TABLE_CONTROL_HOOK}}>['metaDataFilter'];
+}
+
+const useEntityList = (): UseEntityListReturn => {
+  const {
+    data,
+    loading,
+    onChangeTable,
+    getOrderByKey,
+    onChangeFilters,
+    metaDataFilter,
+  } = {{TABLE_CONTROL_HOOK}}<
+    EntitiesQuery,
+    InputMaybe<EntityFilterInput>,
+    InputMaybe<EntitySortInput[]>
+  >({
+    fetchPolicy: 'no-cache',
+    initSorters: [{ createdAt: SortDirection.Desc }],
+    queryDocument: EntitiesDocument,
+  });
+
+  const { columns } = useEntityColumns({ getOrderByKey });
+
+  return {
+    tableProps: {
+      dataSource: data?.entities.items ?? [],
+      loading,
+      onChange: onChangeTable,
+      pagination: {
+        current: data?.entities.meta.page ?? 1,
+        pageSize: data?.entities.meta.size ?? 20,
+        total: data?.entities.meta.totalItems ?? 0,
+      },
+    },
+    columns,
+    onChangeFilters,
+    metaDataFilter,
+  };
+};
+
+export default useEntityList;

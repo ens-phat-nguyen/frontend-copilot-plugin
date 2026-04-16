@@ -1,0 +1,185 @@
+{
+  "name": "frontend-copilot-plugin",
+  "version": "1.0.0",
+  "description": "Portable GitHub Copilot plugin for Enosta frontend teams",
+
+  "placeholders": {
+    "{{PROJECT_NAME}}": {
+      "description": "Human-readable project name",
+      "detect": "package.json → name field (title-cased)",
+      "example": "SoulMed PMS"
+    },
+    "{{PATH_ALIAS}}": {
+      "description": "TypeScript/Vite path alias prefix used for internal imports",
+      "detect": "tsconfig.json paths keys OR vite.config resolve.alias keys",
+      "example": "#/"
+    },
+    "{{ALIAS_MAP}}": {
+      "description": "Markdown table of alias → resolved path mappings",
+      "detect": "tsconfig.json paths or vite.config resolve.alias entries",
+      "example": "| `#/graphql/*` | `src/graphql/*` |\n| `#/shared/*` | `src/shared/*` |"
+    },
+    "{{CONTAINERS_PATH}}": {
+      "description": "Path to feature container modules",
+      "detect": "Look for src/containers/, src/features/, src/modules/",
+      "example": "src/containers"
+    },
+    "{{PAGES_PATH}}": {
+      "description": "Path to page/route entry point files",
+      "detect": "Look for src/pages/, src/views/, src/routes/",
+      "example": "src/pages"
+    },
+    "{{ROUTERS_FILE}}": {
+      "description": "Path to the main router configuration file",
+      "detect": "Look for src/routers/index.tsx, src/router.tsx, src/App.tsx with Route definitions",
+      "example": "src/routers/index.tsx"
+    },
+    "{{ROUTERS_DIR}}": {
+      "description": "Directory containing the main router configuration file (parent of ROUTERS_FILE)",
+      "detect": "Derive from {{ROUTERS_FILE}} — strip the filename (e.g., src/routers/index.tsx → src/routers)",
+      "example": "src/routers"
+    },
+    "{{SHARED_PATH}}": {
+      "description": "Path to shared cross-feature utilities",
+      "detect": "Look for src/shared/, src/common/, src/utils/",
+      "example": "src/shared"
+    },
+    "{{STORES_PATH}}": {
+      "description": "Path to Zustand store slice files",
+      "detect": "Look for src/stores/, src/store/",
+      "example": "src/stores"
+    },
+    "{{GQL_QUERIES_PATH}}": {
+      "description": "Path to GraphQL query .gql files",
+      "detect": "Look for src/graphql/queries/, src/graphql/*.gql, src/queries/",
+      "example": "src/graphql/queries"
+    },
+    "{{GQL_MUTATIONS_PATH}}": {
+      "description": "Path to GraphQL mutation .gql files",
+      "detect": "Look for src/graphql/mutations/, src/mutations/",
+      "example": "src/graphql/mutations"
+    },
+    "{{GQL_FRAGMENTS_PATH}}": {
+      "description": "Path to GraphQL fragment .gql files",
+      "detect": "Look for src/graphql/fragments/, src/fragments/",
+      "example": "src/graphql/fragments"
+    },
+    "{{GQL_GENERATED_PATH}}": {
+      "description": "Path to the auto-generated GraphQL schemas/types file (never edit manually)",
+      "detect": "Look for src/graphql/generated/schemas.tsx, src/generated/, src/__generated__/",
+      "example": "src/graphql/generated/schemas"
+    },
+    "{{LOCALES_PATH}}": {
+      "description": "Path to the primary i18n translation file",
+      "detect": "Look for src/locales/en.json, src/i18n/en.json, public/locales/en/translation.json",
+      "example": "src/locales/en.json"
+    },
+    "{{LAYOUT_COMPONENT}}": {
+      "description": "The main authenticated page layout component",
+      "detect": "Look for PrivateLayout, MainLayout, AppLayout in src/shared/layouts/ or src/layouts/",
+      "example": "PrivateLayout"
+    },
+    "{{LAYOUT_IMPORT_PATH}}": {
+      "description": "Import path for the main layout component",
+      "detect": "Derived from {{LAYOUT_COMPONENT}} location",
+      "example": "#/shared/layouts/PrivateLayout"
+    },
+    "{{TABLE_CONTROL_HOOK}}": {
+      "description": "Hook for managing table pagination/sorting/filtering",
+      "detect": "Search for useTableControl, useTable, usePaginatedQuery in shared/hooks/",
+      "example": "useTableControl"
+    },
+    "{{TABLE_HOOK_IMPORT}}": {
+      "description": "Import path for the table control hook",
+      "detect": "Derived from {{TABLE_CONTROL_HOOK}} location",
+      "example": "#/shared/hooks/useTables"
+    },
+    "{{NOTIFICATION_UTIL}}": {
+      "description": "Function for displaying success/error toasts",
+      "detect": "Search for openNotification, showNotification, toast, message.success in shared/utils/",
+      "example": "openNotification"
+    },
+    "{{NOTIFICATION_IMPORT}}": {
+      "description": "Import path for the notification utility",
+      "detect": "Derived from {{NOTIFICATION_UTIL}} location",
+      "example": "#/shared/utils/notification"
+    },
+    "{{UI_LIBRARY}}": {
+      "description": "Primary UI component library",
+      "detect": "package.json: antd → 'Ant Design v5', @mui → 'Material UI', shadcn → 'shadcn/ui'",
+      "example": "Ant Design v5"
+    },
+    "{{CSS_APPROACH}}": {
+      "description": "Primary CSS styling approach",
+      "detect": "package.json: tailwindcss → 'Tailwind CSS v3', styled-components → 'styled-components'",
+      "example": "Tailwind CSS v3"
+    },
+    "{{ROUTING_LIB}}": {
+      "description": "Routing library and major version",
+      "detect": "package.json: react-router-dom version",
+      "example": "React Router DOM v6"
+    },
+    "{{CODEGEN_COMMAND}}": {
+      "description": "Command to regenerate GraphQL types",
+      "detect": "package.json scripts: look for 'codegen', 'generate', 'gql:gen'",
+      "example": "pnpm codegen"
+    },
+    "{{CHECK_TYPES_CMD}}": {
+      "description": "Command to run TypeScript type checking",
+      "detect": "package.json scripts: look for 'check-types', 'typecheck', 'tsc'",
+      "example": "pnpm check-types"
+    },
+    "{{TEST_COMMAND}}": {
+      "description": "Command to run unit tests",
+      "detect": "package.json scripts: look for 'test:units', 'test:unit', 'test', 'vitest'",
+      "example": "pnpm test:units"
+    },
+    "{{I18N_SCAN_CMD}}": {
+      "description": "Command to scan and verify i18n key coverage",
+      "detect": "package.json scripts: look for 'i18n:scan', 'i18n', 'extract-i18n'",
+      "example": "pnpm i18n:scan"
+    }
+  },
+
+  "conditionalModules": {
+    "apollo-graphql": {
+      "condition": "package.json has @apollo/client",
+      "installs": [
+        "instructions/apollo-graphql.instructions.md",
+        "skills/create-graphql-operation/",
+        "skills/build-table-list/",
+        "skills/build-form/"
+      ]
+    },
+    "zustand": {
+      "condition": "package.json has zustand",
+      "installs": ["instructions/zustand.instructions.md"]
+    },
+    "i18n": {
+      "condition": "package.json has react-i18next OR i18next",
+      "installs": ["instructions/i18n.instructions.md"]
+    },
+    "testing": {
+      "condition": "package.json has vitest OR jest",
+      "installs": [
+        "instructions/testing.instructions.md",
+        "skills/write-tests/"
+      ]
+    }
+  },
+
+  "alwaysInstalled": [
+    "instructions/copilot-instructions.md → .github/copilot-instructions.md",
+    "instructions/react.instructions.md",
+    "instructions/typescript.instructions.md",
+    "instructions/naming-conventions.instructions.md",
+    "instructions/imports.instructions.md",
+    "instructions/dos-and-donts.instructions.md",
+    "instructions/styling.instructions.md",
+    "instructions/routing.instructions.md",
+    "skills/scaffold-feature/",
+    "skills/design-components/",
+    "prompts/*.prompt.md → .github/prompts/",
+    "mcp.json → .vscode/mcp.json"
+  ]
+}

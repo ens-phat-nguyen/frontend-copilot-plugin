@@ -1,0 +1,22 @@
+{
+  "name": "frontend-copilot-plugin",
+  "description": "A plugin that provides AI assistance for working with React frontend codebases, including code generation, refactoring, and debugging support.",
+  "version": "0.0.1",
+  "author": {
+    "name": "Phat Nguyen",
+    "email": "phat.nguyen@enosta.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "frontend",
+    "code generation",
+    "debugging",
+    "vscode extension"
+  ],
+  "agents": "agents/",
+  "skills": "skills/",
+  "prompts": "prompts/",
+  "hooks": "hooks.json",
+  "mcpServers": "mcp.json"
+}

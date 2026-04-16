@@ -1,0 +1,27 @@
+// Interface.ts.template
+// Copy this file to: {{CONTAINERS_PATH}}/<FeatureName>/interfaces/index.ts
+// Replace: FeatureName / Entity → your feature/entity names
+
+import type { EntityStatus } from '{{PATH_ALIAS}}{{GQL_GENERATED_PATH}}';
+
+// Domain entity type (mirrors the GraphQL type — add only what your UI needs)
+export interface Entity {
+  id: string;
+  name: string;
+  status: EntityStatus;
+  createdAt: string;
+}
+
+// Form value types (what Ant Design Form collects — may differ from API input)
+export interface EntityFormValues {
+  name: string;
+  status: EntityStatus;
+  startDate: dayjs.Dayjs | null;
+}
+
+// Hook return types
+export interface UseEntityListReturn {
+  items: Entity[];
+  loading: boolean;
+  refetch: () => void;
+}

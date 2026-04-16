@@ -1,0 +1,14 @@
+// PageWrapper.tsx.template
+// Copy this file to: {{PAGES_PATH}}/<feature-name>/index.tsx
+// Replace: FeatureName → your feature name
+
+import {{LAYOUT_COMPONENT}} from '{{LAYOUT_IMPORT_PATH}}';
+import FeatureNameList from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/FeatureName/components/FeatureNameList';
+
+export default function FeatureNamePage() {
+  return (
+    <{{LAYOUT_COMPONENT}}>
+      <FeatureNameList />
+    </{{LAYOUT_COMPONENT}}>
+  );
+}

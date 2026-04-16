@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/contrib/mcp/browser/mcpConfigurationSchema.json",
+  "servers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": {}
+    },
+    "figma": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@figma/mcp"],
+      "env": {
+        "FIGMA_API_KEY": "${input:figmaApiKey}"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "env": {}
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@agentdeskai/browser-tools-mcp@latest"],
+      "env": {}
+    }
+  },
+  "inputs": [
+    {
+      "id": "figmaApiKey",
+      "type": "promptString",
+      "description": "Figma Personal Access Token (from figma.com → Account → Personal access tokens)",
+      "password": true
+    }
+  ]
+}
