@@ -1,5 +1,5 @@
 ---
-applyTo: '**/*.tsx,**/*.ts'
+applyTo: "**/*.tsx,**/*.ts"
 ---
 
 # Import Conventions
@@ -10,10 +10,10 @@ Use the `{{PATH_ALIAS}}` path alias for all cross-module imports. **Never** use 
 `../../../` paths to reach outside the current feature folder.
 
 ```ts
-import { useEntityQuery } from '{{PATH_ALIAS}}{{GQL_GENERATED_PATH}}';
-import MyComponent from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Patients/components/MyComponent';
-import { useCustomHook } from '{{PATH_ALIAS}}{{SHARED_PATH}}/hooks/useCustomHook';
-import type { Patient } from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Patients/interfaces';
+import { useEntityQuery } from "{{PATH_ALIAS}}{{GQL_GENERATED_PATH}}";
+import MyComponent from "{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Patients/components/MyComponent";
+import { useCustomHook } from "{{PATH_ALIAS}}{{SHARED_PATH}}/hooks/useCustomHook";
+import type { Patient } from "{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Patients/interfaces";
 ```
 
 ### Available Aliases
@@ -30,19 +30,19 @@ ESLint enforces the following order — keep groups separated by a blank line:
 
 ```ts
 // 1. External
-import { useState, useCallback } from 'react';
-import { Button, Form } from 'antd';
-import { useApolloClient } from '@apollo/client';
-import dayjs from 'dayjs';
+import { useState, useCallback } from "react";
+import { Button, Form } from "antd";
+import { useApolloClient } from "@apollo/client";
+import dayjs from "dayjs";
 
 // 2. Internal aliased
-import { useGetEntityQuery } from '{{PATH_ALIAS}}graphql/generated/schemas';
-import { useUIStore } from '{{PATH_ALIAS}}{{STORES_PATH}}';
-import type { Entity } from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Entity/interfaces';
+import { useGetEntityQuery } from "{{PATH_ALIAS}}graphql/generated/schemas";
+import { useUIStore } from "{{PATH_ALIAS}}{{STORES_PATH}}";
+import type { Entity } from "{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Entity/interfaces";
 
 // 3. Relative (same feature only)
-import EntityAvatar from './EntityAvatar';
-import { formatEntityName } from '../utils/entity-helpers';
+import EntityAvatar from "./EntityAvatar";
+import { formatEntityName } from "../utils/entity-helpers";
 ```
 
 ## Type-Only Imports
@@ -50,8 +50,11 @@ import { formatEntityName } from '../utils/entity-helpers';
 Prefer `import type` for pure type imports to keep runtime bundles lean:
 
 ```ts
-import type { ApolloError } from '@apollo/client';
-import type { Entity, EntityStatus } from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Entity/interfaces';
+import type { ApolloError } from "@apollo/client";
+import type {
+  Entity,
+  EntityStatus,
+} from "{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Entity/interfaces";
 ```
 
 ## Strings
@@ -64,5 +67,5 @@ import type { Entity, EntityStatus } from '{{PATH_ALIAS}}{{CONTAINERS_PATH}}/Ent
 const message = `Welcome back, ${user.name}!`;
 
 // ❌
-const message = 'Welcome back, ' + user.name + '!';
+const message = "Welcome back, " + user.name + "!";
 ```

@@ -13,33 +13,33 @@ Granular rules are split into focused files under `.github/instructions/`. Copil
 automatically applies the relevant file based on the `applyTo` glob in each file's
 frontmatter.
 
-| File | Covers |
-| ---- | ------ |
-| `react.instructions.md` | Component definition, hooks, context, composition, performance |
-| `typescript.instructions.md` | Strict mode, interfaces vs types, generics, discriminated unions, enums |
-| `naming-conventions.instructions.md` | Naming table, event handlers, boolean prefixes |
-| `imports.instructions.md` | Path aliases, import order, type-only imports |
-| `apollo-graphql.instructions.md` | Generated hook patterns, query, mutation, cache |
-| `zustand.instructions.md` | Slice pattern, selector best practice, rules |
-| `routing.instructions.md` | Thin page wrapper, params, protected routes, navigation |
-| `styling.instructions.md` | {{UI_LIBRARY}}, {{CSS_APPROACH}}, conditional classes |
-| `dos-and-donts.instructions.md` | Quick-reference do's and don'ts across all topics |
+| File                                 | Covers                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------- |
+| `react.instructions.md`              | Component definition, hooks, context, composition, performance          |
+| `typescript.instructions.md`         | Strict mode, interfaces vs types, generics, discriminated unions, enums |
+| `naming-conventions.instructions.md` | Naming table, event handlers, boolean prefixes                          |
+| `imports.instructions.md`            | Path aliases, import order, type-only imports                           |
+| `apollo-graphql.instructions.md`     | Generated hook patterns, query, mutation, cache                         |
+| `zustand.instructions.md`            | Slice pattern, selector best practice, rules                            |
+| `routing.instructions.md`            | Thin page wrapper, params, protected routes, navigation                 |
+| `styling.instructions.md`            | {{UI_LIBRARY}}, {{CSS_APPROACH}}, conditional classes                   |
+| `dos-and-donts.instructions.md`      | Quick-reference do's and don'ts across all topics                       |
 
 ---
 
 ## Tech Stack
 
-| Concern | Library / Tool |
-| ------- | -------------- |
-| Framework | React 18 + TypeScript (strict) |
-| Build | Vite + SWC |
-| UI Library | {{UI_LIBRARY}} |
-| Styling | {{CSS_APPROACH}} |
-| State | Zustand (client) + Apollo Client in-memory cache (server) |
-| Data fetching | Apollo Client v3 — generated typed hooks only |
-| Routing | {{ROUTING_LIB}} |
-| i18n | react-i18next |
-| Testing | Vitest + @testing-library/react + happy-dom |
+| Concern       | Library / Tool                                            |
+| ------------- | --------------------------------------------------------- |
+| Framework     | React 18 + TypeScript (strict)                            |
+| Build         | Vite + SWC                                                |
+| UI Library    | {{UI_LIBRARY}}                                            |
+| Styling       | {{CSS_APPROACH}}                                          |
+| State         | Zustand (client) + Apollo Client in-memory cache (server) |
+| Data fetching | Apollo Client v3 — generated typed hooks only             |
+| Routing       | {{ROUTING_LIB}}                                           |
+| i18n          | react-i18next                                             |
+| Testing       | Vitest + @testing-library/react + happy-dom               |
 
 ---
 
